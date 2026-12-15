@@ -75,7 +75,7 @@ Exports every row of the table below, by the exact name in column 1. No other mo
 | `DECAY_X1000` | `readonly number[]`, index = turn age | computed, see below | ADR-0009 |
 | `EXEC_TIMEOUT_MS` | `number` | `600000` | S-TIMEOUT, Q8 |
 | `KILL_GRACE_MS` | `number` | `1000` | GP4 |
-| `NODE_MIN` | `string` | `"24.15.0"` | S-NODE |
+| `NODE_MIN` | `string` | `"22.18.0"` | S-NODE |
 | `DB_TIMEOUT_MS` | `number` | `5000` | ADR-0002, PRD §4 |
 | `INDEX_WRITE_CHUNK` | `number` | `1048576` | PRD §4 |
 | `INSTRUCTIONS_CAP` | `number` | `2048` | Q5 |
@@ -133,7 +133,7 @@ export type ErrorCode =
 
 | Code | Text | Source |
 |---|---|---|
-| `NODE_TOO_OLD` | `Context Mode needs Node 24.15.0 or newer; you have <v> (<file>). Fix: nvm install 24, or install it from https://nodejs.org; put it first on PATH, then restart the agent.` | S-NODE, PRD §4 |
+| `NODE_TOO_OLD` | `Context Mode needs Node 22.18.0 or newer; you have <v> (<file>). Fix: nvm install 22, or install it from https://nodejs.org; put it first on PATH, then restart the agent.` | S-NODE, PRD §4 |
 | `NO_SQLITE` | `node:sqlite failed to load. Fix: run ctx_doctor.` | PRD §13, 5.1 step 2 |
 | `DB_GONE` | `context.db is gone and its WAL file is still in place. Fix: run ctx_doctor once; it keeps the WAL file in a dated folder and starts a new index.` | ADR-0002 §3 |
 | `NO_PROJECT` | `Project source <kind> is missing. Fix: run ctx_doctor.` | PRD §5, ADR-0007 d4 |

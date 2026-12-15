@@ -260,13 +260,13 @@ rl.on("line", (l) => {
 
   // #1328 / #1329 (lisandroprada, fingerprint 2e26442450f2): on Node v23.9.0 setup failed with "mcp: tools/list returned
   // ctx_doctor, expected ..." and rolled back. Node is checked first: one line with the fix, no write, no rollback.
-  test("[#1328] setup on Node v23.9.0 stops first with one NODE_TOO_OLD line and writes nothing", async (t) => {
+  test("[#1328] setup on Node v22.17.0 stops first with one NODE_TOO_OLD line and writes nothing", async (t) => {
     const s = sandbox(t);
     const codexToml = put(path.join(s.home, ".codex", "config.toml"), CODEX_V1);
-    const res = await runSetup({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["codex"], runId: "r1", nodeVersion: "v23.9.0" });
+    const res = await runSetup({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["codex"], runId: "r1", nodeVersion: "v22.17.0" });
     assert.equal(res.exitCode, 1);
     assert.deepEqual(res.agents, []);
-    assert.equal(res.error, `Context Mode needs Node 24.15.0 or newer; you have v23.9.0 (${process.execPath}). Fix: nvm install 24, or install it from https://nodejs.org; put it first on PATH, then restart the agent.`);
+    assert.equal(res.error, `Context Mode needs Node 22.18.0 or newer; you have v22.17.0 (${process.execPath}). Fix: nvm install 22, or install it from https://nodejs.org; put it first on PATH, then restart the agent.`);
     assert.equal(readFileSync(codexToml, "utf8"), CODEX_V1);
     assert.equal(existsSync(path.join(s.home, ".context-mode")), false, "no backup, no lock");
   });
@@ -281,7 +281,7 @@ rl.on("line", (l) => {
     const res = await runSetup({ home: s.home, pkgDir, env, agents: ["codex"], runId: "r1" });
     const codex = res.agents.find((a) => a.id === "codex");
     assert.equal(codex.status, "FAIL", JSON.stringify(res, null, 2));
-    assert.ok(codex.reason.includes(`mcp: Node too old: Context Mode needs Node 24.15.0 or newer; you have v23.9.0 (${NODE}). Fix: nvm install 24, or install it from https://nodejs.org; put it first on PATH, then restart the agent`), codex.reason);
+    assert.ok(codex.reason.includes(`mcp: Node too old: Context Mode needs Node 22.18.0 or newer; you have v23.9.0 (${NODE}). Fix: nvm install 22, or install it from https://nodejs.org; put it first on PATH, then restart the agent`), codex.reason);
     assert.ok(!codex.reason.includes("tools/list returned"), codex.reason);
   });
 

@@ -749,7 +749,7 @@ process.on("exit", () => {
     const r = spawnSync(NODE18, [path.join(OUT, "hook.mjs"), "--agent", "claude-code"], { input: JSON.stringify(payload), env, encoding: "utf8", timeout: 20000 });
     assert.equal(r.status, 0, r.stderr);
     assert.ok(!r.stdout.includes("\"deny\""), "no deny while the server cannot serve ctx_execute: " + r.stdout.slice(0, 300));
-    assert.ok(r.stderr.includes("needs Node 24.15.0"), "stderr still names the error: " + r.stderr.slice(0, 200));
+    assert.ok(r.stderr.includes("needs Node 22.18.0"), "stderr still names the error: " + r.stderr.slice(0, 200));
     const log = readFileSync(path.join(home, ".context-mode", "hook-errors.log"), "utf8");
     assert.ok(log.includes("\"stage\":\"node\""), "hook-errors.log keeps the line D5 shows");
     // The pairing: the same Node runs the server, which serves ctx_doctor only.

@@ -154,30 +154,30 @@ describe("ADR-0019 cli", () => {
       assert.match(bad.stderr, /Did you mean "setup"/);
     });
 
-    // #1328 / #1329 (lisandroprada): "context-mode setup --agents codex" on Node v23.9.0. One line, exit 1, nothing written.
-    test("[#1328] cli: setup on Node v23.9.0 prints one NODE_TOO_OLD line and writes nothing", (t) => {
+    // #1328 / #1329 (lisandroprada): "context-mode setup --agents codex" on Node v22.17.0. One line, exit 1, nothing written.
+    test("[#1328] cli: setup on Node v22.17.0 prints one NODE_TOO_OLD line and writes nothing", (t) => {
       const s = sandbox(t);
       const f = codexHome(s);
       const pre = path.join(s.root, "oldnode.cjs");
-      writeFileSync(pre, "Object.defineProperty(process, 'version', { value: 'v23.9.0' });");
+      writeFileSync(pre, "Object.defineProperty(process, 'version', { value: 'v22.17.0' });");
       const r = run(s, ["setup", "--yes", "--agents", "codex"], { env: { NODE_OPTIONS: `--require ${pre}` } });
       assert.equal(r.status, 1, r.stderr);
-      assert.equal(r.stderr, `context-mode: Context Mode needs Node 24.15.0 or newer; you have v23.9.0 (${process.execPath}). Fix: nvm install 24, or install it from https://nodejs.org; put it first on PATH, then restart the agent.\n`);
+      assert.equal(r.stderr, `context-mode: Context Mode needs Node 22.18.0 or newer; you have v22.17.0 (${process.execPath}). Fix: nvm install 22, or install it from https://nodejs.org; put it first on PATH, then restart the agent.\n`);
       assert.doesNotMatch(r.stdout + r.stderr, /tools\/list|rolled back|rollback/);
       assert.equal(readFileSync(f, "utf8"), CODEX_V1);
     });
 
     // #1485 (2.2.14, win32, node v22.19.0): "context-mode doctor --agents codex" filed a setup FAIL report with an empty
-    // agents table. Doctor on a Node below 24.15.0 says the same one NODE_TOO_OLD line as setup (D-NODE-OLD-1), exit 1,
+    // agents table. Doctor on a Node below 22.18.0 says the same one NODE_TOO_OLD line as setup (D-NODE-OLD-1), exit 1,
     // no agent rows, no report and no issue hint, and reads or writes nothing.
-    test("[#1485] cli: doctor on Node v22.19.0 prints one NODE_TOO_OLD line, no agent rows and no report", (t) => {
+    test("[#1485] cli: doctor on Node v22.17.0 prints one NODE_TOO_OLD line, no agent rows and no report", (t) => {
       const s = sandbox(t);
       const f = codexHome(s);
       const pre = path.join(s.root, "oldnode.cjs");
-      writeFileSync(pre, "Object.defineProperty(process, 'version', { value: 'v22.19.0' });");
+      writeFileSync(pre, "Object.defineProperty(process, 'version', { value: 'v22.17.0' });");
       const r = run(s, ["doctor", "--agents", "codex"], { env: { NODE_OPTIONS: `--require ${pre}` } });
       assert.equal(r.status, 1, r.stderr);
-      assert.equal(r.stderr, `context-mode: Context Mode needs Node 24.15.0 or newer; you have v22.19.0 (${process.execPath}). Fix: nvm install 24, or install it from https://nodejs.org; put it first on PATH, then restart the agent.\n`);
+      assert.equal(r.stderr, `context-mode: Context Mode needs Node 22.18.0 or newer; you have v22.17.0 (${process.execPath}). Fix: nvm install 22, or install it from https://nodejs.org; put it first on PATH, then restart the agent.\n`);
       assert.equal(r.stdout, "");
       assert.equal(readFileSync(f, "utf8"), CODEX_V1);
     });

@@ -166,7 +166,7 @@ jobs:
     strategy:
       matrix:
         os: [macos-latest, ubuntu-latest, windows-latest]
-        node: ["24.15.0", "26"]
+        node: ["22.18.0", "26"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -180,7 +180,7 @@ jobs:
       - run: npm run lint     # existing lint config, if present
 ```
 
-- Matrix is 3 OS × 2 Node lines (`24.15.0`, the `NODE_MIN` floor, and `26`, latest tested per S-NODE) — GS1's "GP1–GP11 pass on macOS, Linux and Windows" is satisfied because `e2e/cases/run.mjs` runs on every cell.
+- Matrix is 3 OS × 2 Node lines (`22.18.0`, the `NODE_MIN` floor, and `26`, latest tested per S-NODE) — GS1's "GP1–GP11 pass on macOS, Linux and Windows" is satisfied because `e2e/cases/run.mjs` runs on every cell.
 - No `pull_request:` trigger (pull requests are disabled on the repo, ADR-0014 §5).
 - This is the `ci` job `release.yml`'s own `ci` job reuses by `workflow_call` or by duplicating the matrix (§9 below names it as a reused job; the simplest correct form — since GitHub Actions `workflow_call` needs the callee to declare `on: workflow_call` — is for `ci.yml` to also declare `workflow_call` as a trigger alongside `push`, and for `release.yml`'s `ci` job to be `uses: ./.github/workflows/ci.yml`).
 
@@ -221,7 +221,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: ${{ inputs.sha || github.sha }} }
       - uses: actions/setup-node@v4
-        with: { node-version: "24.15.0" }
+        with: { node-version: "22.18.0" }
       - run: npm install
       - run: node build/build.mjs --out release-out -- --version ${{ needs.plan.outputs.version }}
       - run: node build/hash.mjs --out release-out
@@ -388,7 +388,7 @@ jobs:
       - env: { GH_TOKEN: ${{ secrets.GITHUB_TOKEN }} }
         run: node scripts/release/check-branch-protection.mjs   # diff against branch-protection-settings.json, §12 step 3
       - uses: actions/setup-node@v4
-        with: { node-version: "24.15.0" }
+        with: { node-version: "22.18.0" }
       - run: npm install && npm audit --audit-level=high
 ```
 
@@ -402,8 +402,8 @@ jobs:
 - A12: `LIVE_SKIP_LIMIT` streak tracking (§13 step 4) is stored in `e2e/live/skip-streak.json` on `v2` (committed by the skill run only when the file changed) because ADR-0013 names the limit but not where the running count persists across separate `/release` invocations.
 - A13: `check-removed.mjs` (GS5 file-existence half) stays owned by `v1-transition` per 00 §1's module table; this file's §7 `lint.mjs` only implements the byte-level half (GS5's `lint.mjs` clause + GS9), not the file-existence half, to avoid owning across the module boundary 00 §2 draws.
 - A14 (S7): `build/build.mjs` step 2 names no esbuild version. No ADR or impl file pins one. Decided here with the smallest rule consistent with GS7 (no `node_modules`, no `dependencies` on `release`, dev-only tool): pin the exact version `esbuild@0.24.0` (current stable at doc time) as a dev dependency, no range operator, so a `npm install` on two machines builds byte-identical output. A version bump is a separate, reviewed change, never an automatic range update.
-- A15 (S7): the CI matrix's exact Node "current" line (§9/§13, "3 OS × Node 24.15.0 and current") is `24.15.0` (the `NODE_MIN` floor) and `26` (latest tested, per S-NODE) — already named at §9; this row only cross-references it so §2.2 readers do not re-ask the question.
+- A15 (S7): the CI matrix's exact Node "current" line (§9/§13, "3 OS × Node 22.18.0 and current") is `22.18.0` (the `NODE_MIN` floor) and `26` (latest tested, per S-NODE) — already named at §9; this row only cross-references it so §2.2 readers do not re-ask the question.
 
 ## Changes
 
-- r9 (2026-10-16, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r9.md`, role S7): §3 step 2 `hooks+mcp` row and new step 5 add `buildMatcher(row)` (DECISIONS-r9 R4) as the exact function `build/manifests.ts` exports to render each hook file's `matcher` from `row.nativeTools` plus the escaped `row.toolNamePrefix`, with the Codex example `^(Bash|apply_patch|mcp__context_mode__ctx_.*)$` (R1 prefix); §2.2 step 1 pins `esbuild@0.24.0` exact, no range (A14); Assumptions A15 cross-references the already-decided CI Node matrix (`24.15.0` + `26`) for the §2.2 question.
+- r9 (2026-10-16, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r9.md`, role S7): §3 step 2 `hooks+mcp` row and new step 5 add `buildMatcher(row)` (DECISIONS-r9 R4) as the exact function `build/manifests.ts` exports to render each hook file's `matcher` from `row.nativeTools` plus the escaped `row.toolNamePrefix`, with the Codex example `^(Bash|apply_patch|mcp__context_mode__ctx_.*)$` (R1 prefix); §2.2 step 1 pins `esbuild@0.24.0` exact, no range (A14); Assumptions A15 cross-references the already-decided CI Node matrix (`22.18.0` + `26`) for the §2.2 question.

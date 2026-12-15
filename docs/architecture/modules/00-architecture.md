@@ -88,7 +88,7 @@ Owner column = module id (§2).
 | `build/manifests.ts` | generate every manifest + hook config from `adapters/table.ts` | build-release |
 | `build/hash.mjs` | `SHA256SUMS` over the release tree | build-release |
 | `build/check-removed.mjs` | GS5: fail if a removed path or routing file exists | v1-transition |
-| `.github/workflows/ci.yml` | 3 OS × Node 24.15.0 + 26.x; GP1–GP11 + KEEP-PASS + lint | build-release |
+| `.github/workflows/ci.yml` | 3 OS × Node 22.18.0 + 26.x; GP1–GP11 + KEEP-PASS + lint | build-release |
 | `.github/workflows/release.yml` | `workflow_dispatch`: build → stage → smoke → promote | build-release |
 | `.github/ISSUE_TEMPLATE/{bug.yml,feature.yml,config.yml}` | issue forms (ADR-0014) | build-release |
 | `.claude/skills/release/SKILL.md` | `/release` repo skill | build-release |
@@ -258,7 +258,7 @@ export interface AdapterRow {
 | `DECAY_HALF_LIFE_TURNS` | `4`; table `DECAY_X1000[age]` = round(1000·(0.25+0.75·2^(−age/4))) | ADR-0009 |
 | `EXEC_TIMEOUT_MS` | `600000` (default and max) | S-TIMEOUT, Q8 |
 | `KILL_GRACE_MS` | `1000` (cancel teardown bound) | GP4 |
-| `NODE_MIN` | `"24.15.0"` | S-NODE |
+| `NODE_MIN` | `"22.18.0"` | S-NODE |
 | `DB_TIMEOUT_MS` | `5000` | ADR-0002, PRD §4 |
 | `INDEX_WRITE_CHUNK` | `1048576` B | PRD §4 |
 | `INSTRUCTIONS_CAP` | `2048` chars | Q5 |
@@ -292,7 +292,7 @@ All errors are one line: `<cause>. Fix: <action>` (P1, PRD §13). Table keys are
 
 | Key | Text |
 |---|---|
-| `NODE_TOO_OLD` | `Context Mode needs Node 24.15.0 or newer; you have <v> (<file>). Fix: nvm install 24, or install it from https://nodejs.org; put it first on PATH, then restart the agent.` |
+| `NODE_TOO_OLD` | `Context Mode needs Node 22.18.0 or newer; you have <v> (<file>). Fix: nvm install 22, or install it from https://nodejs.org; put it first on PATH, then restart the agent.` |
 | `NO_SQLITE` | `node:sqlite failed to load. Fix: run ctx_doctor.` |
 | `DB_GONE` | `context.db is gone and its WAL file is still in place. Fix: run ctx_doctor once; it keeps the WAL file in a dated folder and starts a new index.` |
 | `NO_PROJECT` | `Project source <kind> is missing. Fix: run ctx_doctor.` |

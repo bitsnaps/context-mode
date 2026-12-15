@@ -206,7 +206,7 @@ export async function checkVersion(i: VersionInput): Promise<DoctorRow> {
 }
 
 export interface NodeInput {
-  nodeVersion: string;             // process.version, e.g. "v24.15.0"
+  nodeVersion: string;             // process.version, e.g. "v22.18.0"
   bunVersion: string | undefined;  // process.versions.bun
   pathNode?: Parameters<typeof runProcess>[1]; // #1448: under Bun, how to ask the PATH node (D-R44-OC-HOSTNODE-1) for its version
 }

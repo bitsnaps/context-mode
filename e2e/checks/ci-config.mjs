@@ -39,10 +39,10 @@ function main() {
       !/os:\s*\[[^\]]*windows-latest[^\]]*\]/.test(src)) {
     return fail("ci.yml matrix must list macos-latest, ubuntu-latest, windows-latest");
   }
-  if (!src.includes("24.15.0") || !/node:\s*\[[^\]]*24\.15\.0[^\]]*26/.test(src.replace(/\s/g, ""))) {
+  if (!src.includes("22.18.0") || !/node:\s*\[[^\]]*24\.15\.0[^\]]*26/.test(src.replace(/\s/g, ""))) {
     // tolerant secondary check: both version strings present at all
-    if (!src.includes("24.15.0") || !/26(\.x)?/.test(src)) {
-      return fail("ci.yml node matrix must include 24.15.0 and 26.x");
+    if (!src.includes("22.18.0") || !/26(\.x)?/.test(src)) {
+      return fail("ci.yml node matrix must include 22.18.0 and 26.x");
     }
   }
 

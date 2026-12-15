@@ -457,7 +457,7 @@ describe("ADR-0018 build: manifests", () => {
     assert.deepEqual(readJson(dir, "package.json"), {
       ...META,
       bin: { "context-mode": "cli.mjs" },
-      engines: { node: ">=24.15.0" },
+      engines: { node: ">=22.18.0" },
       exports: { ".": "./opencode/plugin.js", "./server": "./opencode/plugin.js" }, // D-OC2-SETUP-1: the OpenCode 2 loader reads exports["./server"]
       files: D1_FILES,
       main: "./opencode/plugin.js", // ADR-0023 D-NI-OPENCODE-1
@@ -474,7 +474,7 @@ describe("ADR-0018 build: manifests", () => {
   test("assertOutPackageJson throws on dependencies, scripts, private or any other key", () => {
     const ok = {
       ...META,
-      name: "context-mode", version: "2.0.0", type: "module", bin: { "context-mode": "cli.mjs" }, engines: { node: ">=24.15.0" },
+      name: "context-mode", version: "2.0.0", type: "module", bin: { "context-mode": "cli.mjs" }, engines: { node: ">=22.18.0" },
       files: D1_FILES, main: "./opencode/plugin.js", exports: { ".": "./opencode/plugin.js", "./server": "./opencode/plugin.js" }, pi: { extensions: ["./pi/index.js"], skills: ["./pi/skills"] },
       omp: { extensions: ["./omp/index.js"] },
       repository: { type: "git", url: "git+https://github.com/mksglu/context-mode.git" },
@@ -859,7 +859,7 @@ describe("ADR-0019 build: npm package", () => {
       keywords: DEV.keywords,
       license: DEV.license,
       bin: { "context-mode": "cli.mjs" },
-      engines: { node: ">=24.15.0" },
+      engines: { node: ">=22.18.0" },
       exports: { ".": "./opencode/plugin.js", "./server": "./opencode/plugin.js" }, // D-OC2-SETUP-1: the OpenCode 2 loader reads exports["./server"]
       files: top,
       main: "./opencode/plugin.js", // ADR-0023 D-NI-OPENCODE-1: OpenCode imports the plugin by package name

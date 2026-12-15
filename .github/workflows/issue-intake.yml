@@ -27,7 +27,7 @@ jobs:
           sparse-checkout: .github
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - name: Score body and act
         env:
           BODY: ${{ github.event.issue.body }}

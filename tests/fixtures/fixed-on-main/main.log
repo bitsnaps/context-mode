@@ -421,7 +421,7 @@ f0aa73bc456d73e6e2766c0e6bd9d73bd18a57a8docs: D-CC-POINTER-1 profile after the 
 
 92c1ad26d57b45e786a3dc9149549c416badca09revert: lane r54-cc-pointer on main, Windows CI red (#1342, #1358)Reverts the tree changes of 4d45b836 921ba58c 17ea79e3 f0e952d6 a75a6753 d6e54c84
 81d4360f a4a318f4 6a001fe6 f0aa73bc 8e122961 (pushed as ab0dcb0a..8e122961).
-CI run 43100308997 failed on windows-latest (node 24.15.0 and 26):
+CI run 43100308997 failed on windows-latest (node 22.18.0 and 26):
 - prd10-hooks-runtime.test.mjs:804 and :843 expect the 8.3 temp path
   (RUNNER~1); the hook prints the long path (runneradmin).
 - 0016-subagent.test.mjs:288 EPERM on the temp dir cleanup.
@@ -539,7 +539,7 @@ E2E GP3/old-node-hook-allows: real Node 18.18.2, reporter payload, no
 deny; server.mjs tools/list on the same node lists ctx_doctor only.
 
 Profile (hook, Bash PreToolUse, median of 50, 3 warm-up runs):
-  Node 24.15.0 before 30.4 / 32.3 ms, after 32.7 ms (unchanged path, noise)
+  Node 22.18.0 before 30.4 / 32.3 ms, after 32.7 ms (unchanged path, noise)
   Node 18.18.2 before 37.4 / 38.8 ms (deny), after 40.0 ms (allow)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

@@ -76,7 +76,7 @@ jobs:
           ref: ${{ github.sha }}
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - id: check
         name: green ci.yml push run on main for this exact sha (run and every job success)
         env:
@@ -121,7 +121,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - name: local release branch for plan.mjs (D-M6-Y1-2)
         run: |
           heads="$(git ls-remote --heads origin refs/heads/release)"
@@ -156,7 +156,7 @@ jobs:
           ref: ${{ needs.plan.outputs.sha }}
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - run: npm install
         name: dev tooling (npm is dev-only, never shipped)
       - name: build, manifests, 3 skills, SHA256SUMS (D-M6-arch-3)
@@ -188,7 +188,7 @@ jobs:
           ref: ${{ needs.plan.outputs.sha }}
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - uses: actions/download-artifact@v4
         with:
           name: release-out
@@ -216,7 +216,7 @@ jobs:
           ref: ${{ needs.plan.outputs.sha }}
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - run: npm install
         name: dev tooling (npm is dev-only, never shipped)
       - run: npm install -g "$CLAUDE_CODE_NPM" @openai/codex
@@ -241,7 +241,7 @@ jobs:
           ref: ${{ needs.plan.outputs.sha }}
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - uses: actions/download-artifact@v4
         with:
           name: release-out
@@ -269,7 +269,7 @@ jobs:
           ref: ${{ needs.plan.outputs.sha }}
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
           registry-url: "https://registry.npmjs.org"
       - uses: actions/download-artifact@v4
         with:
@@ -305,7 +305,7 @@ jobs:
           ref: ${{ needs.plan.outputs.sha }}
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - uses: actions/download-artifact@v4
         with:
           name: release-out
@@ -329,7 +329,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - name: hard reset release to a prior release commit (no smoke, no tag)
         env:
           SHA: ${{ inputs.sha }}
@@ -351,7 +351,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - id: sha
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - run: npm install
@@ -389,7 +389,7 @@ jobs:
           ref: ${{ needs.main-plan.outputs.sha }}
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - run: npm install
         name: dev tooling (npm is dev-only, never shipped)
       - name: build, manifests, 3 skills, SHA256SUMS
@@ -425,7 +425,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - run: npm install
         name: dev tooling (npm is dev-only, never shipped)
       - uses: actions/download-artifact@v4
@@ -467,7 +467,7 @@ jobs:
           ref: ${{ needs.main-plan.outputs.sha }}
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
           registry-url: "https://registry.npmjs.org"
       - uses: actions/download-artifact@v4
         with:
@@ -516,7 +516,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - uses: actions/download-artifact@v4
         with:
           name: release-out
@@ -538,7 +538,7 @@ jobs:
           ref: main
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - uses: actions/download-artifact@v4
         with:
           name: release-out
@@ -567,7 +567,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - name: close the fixed-on-main issues this release ships
         env:
           GH_TOKEN: ${{ github.token }}
@@ -587,7 +587,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - name: forward commit that restores the generated paths from a prior release commit
         env:
           SHA: ${{ inputs.sha }}
@@ -609,6 +609,6 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - name: tag version into package.json and the source-tree manifests, one commit on v2-design
         run: node scripts/release/dev-version.mjs --write --push v2-design

@@ -11,7 +11,7 @@
 // A fenced `npm i -g context-mode@next` fails: main is the only source and npm latest is v2, so users install the plain name. The default run also checks README.md.
 // Any fenced line with "change this", "your path" or "edit this" fails: the reader must not edit a block.
 // D-INST-4 (npm route): a fenced `context-mode setup|doctor|upgrade` line may use only flags that command has (checkLines);
-// checkPages: README.md names Node 24.15.0, the two-command install and the uninstall command; each agent page names `context-mode setup` (no upgrade section: D-V1OUT-1).
+// checkPages: README.md names Node 22.18.0, the two-command install and the uninstall command; each agent page names `context-mode setup` (no upgrade section: D-V1OUT-1).
 // D-V1OUT-1 (owner 2026-10-25): the word "v1" must not appear in README.md, CONTRIBUTING.md, docs/*.md, docs/install/**, skills/**,
 // src/prompt/**, e2e/golden/cli/** (CLI help goldens) or .github/ISSUE_TEMPLATE/** (checkNoV1, v1FreeFiles). bench/evidence/** and docs/architecture/** are exempt. CLI help and output
 // are checked by tests/repo/install-docs-v1out.test.mjs, which runs the CLI.
@@ -47,7 +47,7 @@ export function checkPages(pages) {
   const bad = [];
   for (const [name, text] of Object.entries(pages)) {
     if (name === "README.md") {
-      if (!text.includes("24.15.0")) bad.push("README.md needs Node 24.15.0");
+      if (!text.includes("22.18.0")) bad.push("README.md needs Node 22.18.0");
       if (!text.includes("npm i -g context-mode && context-mode setup") && !hasTwoLines(text)) bad.push("README.md needs the two-command install");
       if (!text.includes("context-mode setup --remove && npm rm -g context-mode") && !/^context-mode setup --remove\n(?:[^\n]*\n)*?npm rm -g context-mode$/m.test(fencedLines(text).join("\n"))) bad.push("README.md needs the uninstall command");
     } else {

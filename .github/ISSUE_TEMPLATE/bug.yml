@@ -30,7 +30,7 @@ body:
     attributes:
       label: Node version
       description: Run `node --version`
-      placeholder: v24.15.0
+      placeholder: v22.18.0
     validations:
       required: true
   - type: textarea

@@ -43,8 +43,8 @@ describe("ADR-0018: contracts (concurrent)", { concurrency: CONC }, () => {
       assert.ok(Object.isFrozen(C.TOOL_ORDER));
     });
 
-    test("NODE_MIN is 24.15.0 and matches the NODE_TOO_OLD text", () => {
-      assert.equal(C.NODE_MIN, "24.15.0");
+    test("NODE_MIN is 22.18.0 and matches the NODE_TOO_OLD text", () => {
+      assert.equal(C.NODE_MIN, "22.18.0");
       assert.ok(ERROR_TEXT.NODE_TOO_OLD.includes(C.NODE_MIN));
     });
 
@@ -109,7 +109,7 @@ describe("ADR-0018: contracts (concurrent)", { concurrency: CONC }, () => {
       CONFIG_PARSE_FAILED: { agent: "codex", path: "/home/u/.codex/config.toml", format: "toml" },
     };
     const EXPECTED = {
-      NODE_TOO_OLD: "Context Mode needs Node 24.15.0 or newer; you have 22.1.0 (/opt/node22/bin/node). Fix: nvm install 24, or install it from https://nodejs.org; put it first on PATH, then restart the agent.", // #1328, #1530
+      NODE_TOO_OLD: "Context Mode needs Node 22.18.0 or newer; you have 22.1.0 (/opt/node22/bin/node). Fix: nvm install 22, or install it from https://nodejs.org; put it first on PATH, then restart the agent.", // #1328, #1530
       NO_SQLITE: "node:sqlite failed to load. Fix: run ctx_doctor.",
       DB_GONE: "context.db is gone and its WAL file is still in place. Fix: run ctx_doctor once; it keeps the WAL file in a dated folder and starts a new index.",
       NO_PROJECT: "Project source spawn-cwd is missing. Fix: run ctx_doctor.",

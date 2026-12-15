@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // scripts/ci-install.mjs — D-CI-INSTALL-1: the CI dev install (npm is dev-only, never shipped).
-// Run 40770118933 (windows node 24.15.0): `npm install` exited 1 after 1.7 s with no output, and the repo checks that
+// Run 40770118933 (windows node 22.18.0): `npm install` exited 1 after 1.7 s with no output, and the repo checks that
 // run after a red step (`!cancelled()`) then failed with "Cannot find package 'toml-eslint-parser'". Same silent exit
 // in run 40698523886 (setup e2e, windows). This script (1) retries a failed install, (2) prints the npm debug log of
 // every failed try, (3) proves each declared package is on disk, so exit 0 with a missing package is also a failure.

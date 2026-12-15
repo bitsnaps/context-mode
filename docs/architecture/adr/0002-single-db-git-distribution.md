@@ -35,7 +35,7 @@
    - Sweep reads (D-1457-SWEEP-READ-5, #1457): the dead-project sweep runs no schema step on another project's store; it reads the store as it is, so only the store's own server builds an index. A store whose `context.db` or `context.db-wal` changed inside the window is in use: the sweep keeps it without opening it. Only a store idle by file time gets the live-PID and last-access check under `BEGIN IMMEDIATE`, so the check and the delete stay atomic.
 5. **Distribution:** CI builds a git `#release` branch. *Amended by ADR-0019 D2 (2026-10-22): the build is also published to npm as `context-mode` with dist-tag `next`, and `context-mode setup` is the CLI. The "no npm publish, no CLI" words no longer hold; "no npm install at runtime" still holds (no dependencies, no install scripts).*
    - GS7 (amended 2026-10-22, D-FU-RM-PI-1; *superseded by the next bullet, which drops `private: true`*): the `#release` tree has no `node_modules`. It may hold ONE `package.json`, with only `name`, `version`, `private: true`, `type: "module"` and a `pi` key (`extensions: ["./pi/index.js"]`, `skills: ["./skills"]`). It has no `dependencies` and no `scripts`, so the `npm install` that Pi runs on a git install does nothing. Pi reads `pi.extensions` from this file to find the extension. `build/build.mjs` fails the build on any other key.
-   - GS7 (amended again 2026-10-22, ADR-0019 D1; decided by PO on delegation, owner reviews in the morning): the `#release` tree and the npm tarball carry one `package.json`: `name: "context-mode"`, `version` (2.0.0 first), `type: "module"`, `bin: {"context-mode": "cli.mjs"}` (no `./`), `engines: {"node": ">=24.15.0"}`, `license`, `repository.url`, `files` = the release tree, the `pi` key, and no `private`, no `dependencies`, no `scripts`. `package.json` and `cli.mjs` are listed in `SHA256SUMS`; the tarball file list and hashes equal `SHA256SUMS`. `build/build.mjs` fails the build on any other key.
+   - GS7 (amended again 2026-10-22, ADR-0019 D1; decided by PO on delegation, owner reviews in the morning): the `#release` tree and the npm tarball carry one `package.json`: `name: "context-mode"`, `version` (2.0.0 first), `type: "module"`, `bin: {"context-mode": "cli.mjs"}` (no `./`), `engines: {"node": ">=22.18.0"}`, `license`, `repository.url`, `files` = the release tree, the `pi` key, and no `private`, no `dependencies`, no `scripts`. `package.json` and `cli.mjs` are listed in `SHA256SUMS`; the tarball file list and hashes equal `SHA256SUMS`. `build/build.mjs` fails the build on any other key.
 6. **Migration order (G22):**
    1. version bump
    2. marketplace `ref:"release"`
@@ -47,7 +47,7 @@
 ## Consequences
 
 - No cross-DB scans: stats read one file.
-- Node versions that lack a stable `node:sqlite` with `timeout` are not supported. The minimum is **Node 24.15.0** (spike S-NODE, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/S-NODE.md`): the lowest version measured with node:sqlite unflagged, a sleeping busy `timeout`, FTS5 and no warning.
+- Node versions that lack a stable `node:sqlite` with `timeout` are not supported. The minimum is **Node 22.18.0** (spike S-NODE, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/S-NODE.md`): the lowest version measured with node:sqlite unflagged, a sleeping busy `timeout`, FTS5 and no warning.
 
 ## Alternatives considered
 
@@ -58,7 +58,7 @@
 
 - Q6: every server attempts a best-effort WAL checkpoint on its own close (v1 939c5ca8: `closeDB()` runs `wal_checkpoint(TRUNCATE)` unconditionally in a try/catch); there is no election between servers over who checkpoints. GP8 covers the 4-writer case under this rule, and GP8/GP9 must run on real, non-skipped Windows CI — the parent-death lifecycle guard in v1 was Linux/Bun-only (#982, #1100, #1101).
 - Q7: retention = age + live owner PID + a size cap. The size cap number is still open (Q7b): no v1 commit introduces a total-index size cap, only a per-chunk `MAX_CHUNK_BYTES=4096` limit, so that number cannot be reused as a total-index cap without the owner setting it explicitly.
-- Q10: minimum Node 24.15.0 (S-NODE, 2026-10-15).
+- Q10: minimum Node 22.18.0 (S-NODE, 2026-10-15).
 
 ## Changes
 

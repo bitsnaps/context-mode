@@ -27,7 +27,7 @@
     },
     "description": "Context window saver for 11 coding agents. Local and free: sandboxed code execution, FTS5 search, session continuity.",
     "engines": {
-      "node": ">=24.15.0"
+      "node": ">=22.18.0"
     },
     "exports": {
       ".": "./opencode/plugin.js",

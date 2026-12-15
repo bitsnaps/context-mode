@@ -195,7 +195,7 @@ Deletion gate (TECH-SPEC §6.8): v1 `tests/` (210 files) is deleted in one commi
 ## 8. CI matrix
 
 `.github/workflows/ci.yml` is owned by `build-release`, but its test job calls this module's files, so the contract is fixed here:
-1. Matrix: `{os: [macos-latest, ubuntu-latest, windows-latest]} × {node: ["24.15.0", "26.x"]}` — 24.15.0 is the S-NODE minimum (`https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/S-NODE.md`), 26.x is "current".
+1. Matrix: `{os: [macos-latest, ubuntu-latest, windows-latest]} × {node: ["22.18.0", "26.x"]}` — 22.18.0 is the S-NODE minimum (`https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/S-NODE.md`), 26.x is "current".
 2. Per cell: `npm`-free build (ADR-0002, GS7) → run `tests/vitest.config.ts` (KEEP-PASS) → run `e2e/cases/run.mjs` (GP1–GP11) → run `build/prompt-lint.mjs`.
 3. Stop the cell on first failing layer (TEST-TRIAGE-r2 exit gate: KEEP-PASS, then GP cases, then lint).
 4. Budget: ≤ 10 minutes wall-clock per OS (TECH-SPEC §6.6, tag **[P]**).

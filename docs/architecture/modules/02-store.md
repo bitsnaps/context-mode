@@ -10,7 +10,7 @@ All constants below are names from `src/core/contracts/constants.ts`. All error 
 
 | Name | Value | Source |
 |---|---|---|
-| `NODE_MIN_VERSION` | `"24.15.0"` | ADR-0002 Consequences, S-NODE |
+| `NODE_MIN_VERSION` | `"22.18.0"` | ADR-0002 Consequences, S-NODE |
 | `DB_TIMEOUT_MS` | `5000` | ADR-0002 decision 2 |
 | `PROJECT_KEY_HEX_LEN` | `16` | `00-architecture.md` A5 |
 | `SCHEMA_VERSION` | `1` | ADR-0002 decision 2 (migrations run via `PRAGMA user_version`) |

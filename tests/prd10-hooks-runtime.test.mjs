@@ -3191,7 +3191,7 @@ describe("PRD-v2 section 10: hook never errors (D-HNE-GUARD-1)", () => {
             assert.equal(reason, null, `${host}/${v}/${tool} must not be denied (the degraded server has no ctx_execute): ${r.stdout.slice(0, 300)}`);
             if (r.stdout !== "") JSON.parse(r.stdout); // a valid document for the host (Copilot CLI)
           }
-          assert.ok(r.stderr.includes("NODE_TOO_OLD") || r.stderr.includes("needs Node 24.15.0"), `${host}/${v} stderr names the error: ${r.stderr.slice(0, 200)}`);
+          assert.ok(r.stderr.includes("NODE_TOO_OLD") || r.stderr.includes("needs Node 22.18.0"), `${host}/${v} stderr names the error: ${r.stderr.slice(0, 200)}`);
           assert.equal(logLines(r.home)[0]?.stage, "node", `${host}/${v}/${tool} hook-errors.log line`);
         }
         const own = run(host, h.pay(h.own, { code: "1" }), { preload: pre });
@@ -3208,7 +3208,7 @@ describe("PRD-v2 section 10: hook never errors (D-HNE-GUARD-1)", () => {
       for (const tool of [h.own, h.safe, h.shell]) {
         const r = run(host, h.pay(tool, tool === h.shell ? CMD : { code: "1" }), { preload: pre });
         const reason = denyText(host, r) ?? "";
-        assert.ok(!reason.includes("NODE_TOO_OLD") && !r.stderr.includes("NODE_TOO_OLD") && !r.stderr.includes("needs Node 24.15.0"), `${host}/${tool} must not gate Bun on its node-compat version: ${(reason + r.stderr).slice(0, 300)}`);
+        assert.ok(!reason.includes("NODE_TOO_OLD") && !r.stderr.includes("NODE_TOO_OLD") && !r.stderr.includes("needs Node 22.18.0"), `${host}/${tool} must not gate Bun on its node-compat version: ${(reason + r.stderr).slice(0, 300)}`);
         assert.equal(logLines(r.home).some((l) => l.stage === "node"), false, `${host}/${tool} no node-stage line in hook-errors.log`);
       }
     });

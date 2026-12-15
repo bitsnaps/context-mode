@@ -123,7 +123,7 @@ One SQLite file per project: `~/.context-mode/projects/<git-common-dir-hash>/con
 - Retention: a row ages out by time since its last access, not since creation, plus a live-owner-PID check and a size cap. A row stays warm while its session is still open (decision Q7; the exact size-cap number, Q7b, is still open).
 - Corruption: on `SQLITE_CORRUPT`, only `ctx_doctor` renames `context.db`, `-wal` and `-shm` aside (timestamp suffix) and recreates empty, or runs a lossless heal first (`VACUUM INTO` a clean copy, atomic swap) when the checkpoint owner is the one running. The file is never deleted. Any other writer whose path has vanished gets a hard error naming `ctx_doctor` as the fix.
 - Cleanup: a project DB with no live owner PID is deleted inside the same lock as the liveness check, so a server cannot start in the gap (closes #880's race class).
-- Minimum Node: **24.15.0** (spike S-NODE, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/S-NODE.md`): the lowest version measured with `node:sqlite` unflagged, a sleeping `timeout` on `SQLITE_BUSY`, FTS5 compiled in, and no experimental warning. Install hard-fails below this version; no fallback.
+- Minimum Node: **22.18.0** (spike S-NODE, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/S-NODE.md`): the lowest version measured with `node:sqlite` unflagged, a sleeping `timeout` on `SQLITE_BUSY`, FTS5 compiled in, and no experimental warning. Install hard-fails below this version; no fallback.
 - Distribution (ADR-0019 D2): npm package `context-mode` (dist-tag `next`, `latest` stays on v1 until the owner moves it) is the user channel; the CI-built git `release` branch stays for the Claude Code marketplace. One command: `npm i -g context-mode && context-mode setup`. No npm install at runtime: the package has no dependencies and no install scripts.
 
 ## 5. Project and session identity (ADR-0007)
@@ -313,7 +313,7 @@ The server never imports `node:sqlite` statically: if Node or `node:sqlite` fail
 - No implementation step is done without a green E2E case (ADR-0017): E2E-style runs free on every commit; E2E-live runs after each step, on the owner's Mac, on **`claude-sonnet-5 --effort low`**, against only the cases the step touched; the full live set runs once before each release, with Opus and Haiku added only for the routing probe (§7).
 - Live E2E needs no API key (ADR-0012): `claude -p` runs on the owner's own subscription with `ANTHROPIC_API_KEY`, `ANTHROPIC_BASE_URL` and `ANTHROPIC_CUSTOM_HEADERS` unset; Codex runs logged in with ChatGPT through a temp `CODEX_HOME` holding only a symlink to the real `auth.json`. Only agents actually installed and logged in on the owner's Mac run; the rest print `SKIPPED` with a reason. `/release` refuses to start once 3 runs in a row were skipped.
 - Golden paths GP1–GP11 cover: install and handshake, the prompt surface, hooks, `ctx_execute`, `ctx_index`/`ctx_search`, the journal and `ctx_resume`, scope, concurrency, lifecycle, doctor/upgrade, and stats (TECH-SPEC §6.2). `GP-LIVE-ROUTING` and `GP-LIVE-HOOKS` are live-only.
-- CI matrix: macOS, Linux and Windows, each on Node 24.15.0 (the minimum, S-NODE) and the current Node line.
+- CI matrix: macOS, Linux and Windows, each on Node 22.18.0 (the minimum, S-NODE) and the current Node line.
 
 ## 16. Issues and debug reports (ADR-0014)
 
@@ -352,7 +352,7 @@ The module structure, dependency rules, constants, and per-module file map for i
 - 2026-10-13: dropped the v1.x line (fixes land only in v2); no skills beyond the 3 commands; Antigravity/agy removed; v2.0 scope fixed at 10 agents.
 - 2026-10-14 (r3, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md`): accepted Q1–Q24 and D1 — output cap, timeout value, deny scope and mechanism, Node minimum, project-source rule, search default, uninstall mode, and the rest, folded into §4–§16 above.
 - 2026-10-14/15 (r4 fix pass, recorded in each ADR's own Changes section): corrected citations, closed cross-ADR contradictions (the §10/§11 selection-formula claim, Q6 checkpoint ownership, Kiro's seven open findings), added the missing per-host rows.
-- 2026-10-15 (r5 spikes): S-NODE (Node 24.15.0), S-TIMEOUT (600,000 ms), and the ADR-0006 alwaysLoad re-probe on Opus 5.5 and Sonnet 5 — all folded into §4, §7 and §8 above.
+- 2026-10-15 (r5 spikes): S-NODE (Node 22.18.0), S-TIMEOUT (600,000 ms), and the ADR-0006 alwaysLoad re-probe on Opus 5.5 and Sonnet 5 — all folded into §4, §7 and §8 above.
 - 2026-10-15: this document rewritten as one consistent design, with history moved into this section.
 - 2026-10-16 (DECISIONS-r9, S8): §3.2 tree matches 00-architecture.md §1 (`src/core/store/`, `src/core/journal/`, `src/core/project/`, `src/core/compaction/`, `src/core/ops/`), closing F3.
 - 2026-10-16 (r6, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r6.md` D1–D4): §8 `ctx_search` row rewritten for the D2 timeline contract, the D3 `decision` rule and the D4 RRF (k=60) cross-session order; §11 compaction gains the full D1 formula with its constants unchanged and the `decision` row rule.

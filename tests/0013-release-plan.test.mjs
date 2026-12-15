@@ -855,7 +855,7 @@ describe("ADR-0019 release: npm tarball check and publish job", () => {
 
   test("release.yml: publish-npm job has the ADR-0019 shape", () => {
     assert.ok(job.length > 50, "job exists, placed before rollback");
-    for (const s of ["environment: npm-publish", "id-token: write", "contents: read", 'node-version: "24.15.0"', "11.5.1",
+    for (const s of ["environment: npm-publish", "id-token: write", "contents: read", 'node-version: "22.18.0"', "11.5.1",
       "check-npm-tarball.mjs", "npm publish --provenance --access public --tag next"]) assert.ok(job.includes(s), s);
     assert.ok(!/NODE_AUTH_TOKEN|NPM_TOKEN/.test(yml), "no token: trusted publishing only");
     assert.ok(!/--tag latest/.test(yml), "CI never moves latest");
@@ -1032,7 +1032,7 @@ describe("[NPM-NAMES] D-NPM-NAMES-1 one config file for the npm names", { concur
   test("publish-shims with the default config does nothing; with a shim it writes the shim next to release-out", (t) => {
     const d = tmp(t);
     mkdirSync(path.join(d, "release-out"));
-    writeFileSync(path.join(d, "release-out", "package.json"), JSON.stringify({ name: "@contextmode/plugin", version: "2.0.0", license: "Elastic-2.0", engines: { node: ">=24.15.0" } }));
+    writeFileSync(path.join(d, "release-out", "package.json"), JSON.stringify({ name: "@contextmode/plugin", version: "2.0.0", license: "Elastic-2.0", engines: { node: ">=22.18.0" } }));
     writeFileSync(path.join(d, "release-out", "LICENSE"), "Elastic License 2.0\n");
     const none = run(["publish-shims", "--pkg", "release-out", "--version", "2.0.0", "--tag", "next"], d);
     assert.equal(none.status, 0, none.stderr);
@@ -1045,7 +1045,7 @@ describe("[NPM-NAMES] D-NPM-NAMES-1 one config file for the npm names", { concur
     assert.deepEqual(pj.bin, { "context-mode": "cli.mjs" });
     assert.deepEqual(pj.dependencies, { "@contextmode/plugin": "2.0.0" });
     assert.equal(pj.license, "Elastic-2.0");
-    assert.deepEqual(pj.engines, { node: ">=24.15.0" });
+    assert.deepEqual(pj.engines, { node: ">=22.18.0" });
   });
 
   test("a shim runs the main package: CLI args and exit code, OpenCode entry, pi extension", async (t) => {

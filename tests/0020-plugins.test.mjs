@@ -1377,7 +1377,7 @@ describe("ADR-0020 plugins", () => {
 
   describe("ADR-0020 in-process hook errors reach the host, not its terminal (#1477)", () => {
     // #1477: Pi, OMP and OpenCode run handleHook inside the host process, so a hook failure line on process.stderr lands in
-    // the host's TUI (Pi 1.9.0 on Node 24.13.1: NODE_TOO_OLD on every tool call). D-HNE-GUARD-1: the error and its stack
+    // the host's TUI (Pi 1.9.0 on Node 22.17.0: NODE_TOO_OLD on every tool call). D-HNE-GUARD-1: the error and its stack
     // still go to hook-errors.log (doctor D5). The host gets one short line through its own channel, once per error label
     // per session: Pi and OMP ctx.ui.notify(message, "warning") when ctx.hasUI (types.d.ts:97, Pi 1.9.0); OpenCode 1.19
     // client.app.log({body: {service, level: "warn", message}}) (@opencode-ai/plugin 1.19.6 PluginInput.client). OpenCode 2
@@ -1407,12 +1407,12 @@ describe("ADR-0020 plugins", () => {
       try { return readFileSync(logFile(), "utf8").split("\n").filter((l) => l !== "").map((l) => JSON.parse(l)); } catch { return []; }
     };
 
-    // The hook runs on Node 24.13.1 (the #1477 report); stderr bytes are counted while it runs.
+    // The hook runs on Node 22.17.0 (the #1477 report); stderr bytes are counted while it runs.
     async function onOldNode(fn) {
       const desc = Object.getOwnPropertyDescriptor(process, "version");
       const write = process.stderr.write;
       let bytes = 0;
-      Object.defineProperty(process, "version", { ...desc, value: "v24.13.1" });
+      Object.defineProperty(process, "version", { ...desc, value: "v22.17.0" });
       process.stderr.write = (chunk) => { bytes += Buffer.byteLength(String(chunk)); return true; };
       try { await fn(); } finally {
         process.stderr.write = write;
@@ -1442,7 +1442,7 @@ describe("ADR-0020 plugins", () => {
         assert.ok(added.every((l) => l.agent === host && l.stage === "node" && l.label === "NODE_TOO_OLD"), JSON.stringify(added));
         assert.equal(s.notes.length, 1, `one notice per error label per session: ${JSON.stringify(s.notes)}`);
         assert.equal(s.notes[0].type, "warning");
-        assert.ok(s.notes[0].message.includes("Node 24.15.0") && !s.notes[0].message.includes("\n"), s.notes[0].message);
+        assert.ok(s.notes[0].message.includes("Node 22.18.0") && !s.notes[0].message.includes("\n"), s.notes[0].message);
         assert.ok(replies.every((r) => r?.block === true), "D-1370-OLDNODE-ALLOW-1: the in-process redirect deny stays");
       });
 
@@ -1472,7 +1472,7 @@ describe("ADR-0020 plugins", () => {
       const body = sent[0].body ?? {};
       assert.equal(body.level, "warn");
       assert.ok(typeof body.service === "string" && body.service !== "");
-      assert.ok(typeof body.message === "string" && body.message.includes("Node 24.15.0") && !body.message.includes("\n"), body.message);
+      assert.ok(typeof body.message === "string" && body.message.includes("Node 22.18.0") && !body.message.includes("\n"), body.message);
     });
 
     test("[#1477] opencode 2: a hook error writes 0 B to stderr and the error is in hook-errors.log", async () => {

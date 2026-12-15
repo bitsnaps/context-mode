@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.15.0"
+          node-version: "22.18.0"
       - name: label the open issues a pushed fix names
         env:
           GH_TOKEN: ${{ github.token }}

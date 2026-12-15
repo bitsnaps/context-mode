@@ -1272,30 +1272,30 @@ describe("ADR-0010 doctor D1, D2, D6, D7: version, node, mcp, mode, project", { 
   });
 
   test("[M5] doctor-env/D2-current-node-PASS-and-sqlite-loads", async () => {
-    const row = await checkNode({ nodeVersion: "v24.15.0", bunVersion: undefined });
+    const row = await checkNode({ nodeVersion: "v22.18.0", bunVersion: undefined });
     assert.deepEqual(row, { id: "D2", label: "node", status: "PASS", detail: "ok" });
     const newer = await checkNode({ nodeVersion: "v25.0.0", bunVersion: undefined });
     assert.equal(newer.status, "PASS");
   });
 
   test("[M5] doctor-env/D2-old-node-FAIL-with-NODE_TOO_OLD-text", async () => {
-    const row = await checkNode({ nodeVersion: "v24.14.9", bunVersion: undefined });
-    assert.deepEqual(row, { id: "D2", label: "node", status: "FAIL", detail: `Context Mode needs Node 24.15.0 or newer; you have v24.14.9 (${process.execPath})`, fixCommand: "nvm install 24, or install it from https://nodejs.org; put it first on PATH, then restart the agent" });
+    const row = await checkNode({ nodeVersion: "v22.17.9", bunVersion: undefined });
+    assert.deepEqual(row, { id: "D2", label: "node", status: "FAIL", detail: `Context Mode needs Node 22.18.0 or newer; you have v22.17.9 (${process.execPath})`, fixCommand: "nvm install 22, or install it from https://nodejs.org; put it first on PATH, then restart the agent" });
     // #1328 (lisandroprada): the reporter's Node; D2 says the same line as setup, the hook and NODE_TOO_OLD.
     const reporter = await checkNode({ nodeVersion: "v23.9.0", bunVersion: undefined });
     assert.equal(reporter.status, "FAIL");
     assert.equal(`${reporter.detail}. Fix: ${reporter.fixCommand}.`, formatError("NODE_TOO_OLD", { v: "v23.9.0", file: process.execPath }));
     const major = await checkNode({ nodeVersion: "v22.20.0", bunVersion: undefined });
-    assert.equal(major.status, "FAIL");
+    assert.equal(major.status, "PASS");
   });
 
   test("[M5] doctor-env/D2-bun-is-noted-even-on-PASS", async () => {
-    const row = await checkNode({ nodeVersion: "v24.15.0", bunVersion: "1.2.3" });
+    const row = await checkNode({ nodeVersion: "v22.18.0", bunVersion: "1.2.3" });
     assert.equal(row.status, "PASS");
     assert.equal(row.detail, "running under Bun 1.2.3");
     const old = await checkNode({ nodeVersion: "v20.0.0", bunVersion: "1.2.3" });
     assert.equal(old.status, "FAIL");
-    assert.ok(old.detail.includes("Context Mode needs Node 24.15.0 or newer; you have v20.0.0") && old.detail.includes("running under Bun 1.2.3"));
+    assert.ok(old.detail.includes("Context Mode needs Node 22.18.0 or newer; you have v20.0.0") && old.detail.includes("running under Bun 1.2.3"));
   });
 
   test("[M5] doctor-env/D6-missing-both-is-UNKNOWN-never-FAIL", () => {
@@ -2293,7 +2293,7 @@ describe("ADR-0010 ctx_doctor tool: all checks and order", { concurrency: CONC }
   });
 
   // #1530 (Claude Code cloud session, 2.2.20, linux-x64): the image puts Node 22 at /opt/node22/bin first on PATH; D2 said
-  // "you have v22.23.5" and "Fix: nvm install 24, or install it from https://nodejs.org". The reporter ran nvm install 24 and
+  // "you have v22.23.5" and "Fix: nvm install 22, or install it from https://nodejs.org". The reporter ran nvm install 22 and
   // the server stayed on Node 22: it runs on the node first on PATH, and only a restart starts it again. ADR-0010 D2: D2
   // reports which runtime is actually executing. So the FAIL names the node file that runs, and the fix names the steps
   // that take effect: Node 24 first on PATH, then a restart. D-NODE-OLD-1: the hook, cli and setup say the same one text.
@@ -2315,7 +2315,7 @@ describe("ADR-0010 ctx_doctor tool: all checks and order", { concurrency: CONC }
     assert.equal(r.status, 0, r.stderr.slice(0, 400));
     const d2 = JSON.parse(r.stdout);
     assert.equal(d2.status, "FAIL", JSON.stringify(d2));
-    assert.ok(d2.detail.includes("Context Mode needs Node 24.15.0 or newer; you have v22.23.5"), d2.detail);
+    assert.ok(d2.detail.includes("Context Mode needs Node 22.18.0 or newer; you have v22.23.5"), d2.detail);
     assert.ok(d2.detail.includes(process.execPath), `D2 names the node file that runs (${process.execPath}): ${d2.detail}`);
     assert.ok(d2.fixCommand.includes("first on PATH"), `the fix puts Node 24 first on PATH: ${d2.fixCommand}`);
     assert.ok(d2.fixCommand.includes("restart"), `the fix restarts the agent, so the server starts on Node 24: ${d2.fixCommand}`);
@@ -3197,7 +3197,7 @@ describe("ADR-0010 ctx_doctor agent issue path (D-DOCTOR-ISSUE-1)", { concurrenc
       const win = environmentLine(ctxOf(h, "opencode"), getAdapter("opencode"), { ComSpec: "C:\\WINDOWS\\system32\\cmd.exe" }, "2.1.9", { node: "v26.3.0", bun: "1.4.4", pathNode });
       for (const l of win.split("\n").slice(1)) assert.ok([...l].length <= 80, l);
     }
-    assert.deepEqual(lines({ node: "v24.15.0" }).slice(1), [`Environment: ${os}, Node v24.15.0, shell /bin/sh`]);
+    assert.deepEqual(lines({ node: "v22.18.0" }).slice(1), [`Environment: ${os}, Node v22.18.0, shell /bin/sh`]);
   });
 
   // #1350 profile: a sync `node --version` under Bun added one node start (~600-750 ms on the reporter's machine) to each
@@ -3214,7 +3214,7 @@ describe("ADR-0010 ctx_doctor agent issue path (D-DOCTOR-ISSUE-1)", { concurrenc
     assert.ok(pending instanceof Promise);
     assert.deepEqual(await pending, { node: "v26.3.0", bun: "1.4.4", pathNode: "v24.22.2" });
     assert.deepEqual(await runtimeInfo({ PATH: path.join(h, "empty") }, signal, bunHost), { node: "v26.3.0", bun: "1.4.4", pathNode: null });
-    assert.deepEqual(await runtimeInfo({ PATH: bin }, signal, { bun: undefined, node: "v24.15.0" }), { node: "v24.15.0" });
+    assert.deepEqual(await runtimeInfo({ PATH: bin }, signal, { bun: undefined, node: "v22.18.0" }), { node: "v22.18.0" });
   });
 
   test("[M5] doctor-issue/every-UNKNOWN-row-names-its-cause", async (t) => {

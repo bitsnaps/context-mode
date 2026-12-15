@@ -731,7 +731,7 @@ describe("ADR-0013 repo: scheduled workflows", () => {
     const l = lines(read(".github/workflows/weekly.yml"));
     const setup = l.indexOf("- uses: actions/setup-node@v4");
     assert.ok(setup > 0);
-    assert.equal(l[setup + 1], 'with: { node-version: "24.15.0" }');
+    assert.equal(l[setup + 1], 'with: { node-version: "22.18.0" }');
     assert.ok(l.includes("- run: npm install && npm audit --omit=dev --audit-level=high"));
     assert.ok(!l.includes("- run: npm install && npm audit --audit-level=high"));
   });
@@ -820,7 +820,7 @@ describe("ADR-0013 repo: scheduled workflows", () => {
     assert.ok(!body.slice(ver, ver + 3).some((x) => x.startsWith("if:") || x.startsWith("continue-on-error")), "omp --version fails the job on every OS");
   });
 
-  // D-CI-EXITCODE-1: CI run 48844881728 (windows, node 24.15.0) showed only "test failed" for tests/prd8-index-search.test.mjs.
+  // D-CI-EXITCODE-1: CI run 48844881728 (windows, node 22.18.0) showed only "test failed" for tests/prd8-index-search.test.mjs.
   // When a test file process ends on its own, node emits a file-level test:fail with details.error.exitCode and signal;
   // the spec reporter drops both. A second reporter prints one line per such file, and nothing for an ordinary failure.
   test("the exit-code reporter names a test file whose process ended, with its exit code and signal (D-CI-EXITCODE-1)", () => {
@@ -2156,7 +2156,7 @@ describe("ADR-0015 repo: README thesis, links and figures (D-README-THESIS-1)", 
     const readme = readRepo("README.md");
     for (const line of readme.split("\n")) assert.ok(!line.startsWith("> [!"), `README has an alert block: ${line}`);
     for (const kind of ["IMPORTANT", "TIP", "NOTE", "WARNING", "CAUTION"]) assert.ok(!readme.includes(`[!${kind}]`), `README has [!${kind}]`);
-    assert.ok(readme.includes("The plugin needs Node 24.15.0 or later"), "the Node line stays as a plain line");
+    assert.ok(readme.includes("The plugin needs Node 22.18.0 or later"), "the Node line stays as a plain line");
     datedRow("D-README-PLAIN-1", "bu mor-yesil renklendirmeler AI-Sloppy gozukuyor");
   });
 
@@ -2998,7 +2998,7 @@ describe("ADR-0014 issue flow: fixed-on-main label on push, close on release (D-
 
   test("fixed-on-main.yml: push to main only, issues: write and contents: read, full history, runs the label mode", () => {
     const y = readRepo(".github/workflows/fixed-on-main.yml").split("\n").map((l) => l.trim());
-    for (const l of ["push:", "branches: [main]", "issues: write", "contents: read", "fetch-depth: 0", 'node-version: "24.15.0"',
+    for (const l of ["push:", "branches: [main]", "issues: write", "contents: read", "fetch-depth: 0", 'node-version: "22.18.0"',
       "GH_TOKEN: ${{ github.token }}", "run: node .github/scripts/fixed-on-main.mjs label"]) assert.ok(y.includes(l), l);
     const perms = y.filter((l) => l.endsWith(": write") || l.endsWith(": read"));
     assert.deepEqual(perms, ["issues: write", "contents: read"]);

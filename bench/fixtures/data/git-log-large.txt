@@ -1695,7 +1695,7 @@ b5e98fc9 2026-10-17 impl(install): merge impl/install-copilot-cli
 176b3ae9 2026-10-17 impl(M0-T4-gate): scripts/gate.mjs (5 layers, stop at first FAIL), .impl/progress.json, DEVIATIONS D-M0-1..10
 95bc98d9 2026-10-17 impl(install-verify): record deviations found while verifying zcode/pi installs
 5d9bcfe9 2026-10-17 impl(install-verify): add Verified table from isolated install test
-ac282bca 2026-10-17 impl(M0-T5-ci): v2 ci.yml (3 OS x Node 24.15.0/26, push + workflow_call, no PR/secrets, 10 min) and GS4 lint
+ac282bca 2026-10-17 impl(M0-T5-ci): v2 ci.yml (3 OS x Node 22.18.0/26, push + workflow_call, no PR/secrets, 10 min) and GS4 lint
 a2ec0ece 2026-10-17 impl(install-verify): add Verified table from isolated install test
 bd31ccbb 2026-10-17 impl(install-verify): add Verified table from isolated install test
 b32f0018 2026-10-17 impl(tests): KEEP-PASS runner (gen-keep-pass.mjs, keep-pass.list.json, vitest.config.ts, keep-pass-map.json, keep-pass-baseline.json)
@@ -1733,7 +1733,7 @@ e4055925 2026-10-16 tickets(v2): memory retrieval eval - 90 real queries with st
 75ad4ffe 2026-10-15 tickets(v2): plan to fix the impl-spec review findings with a review army
 d90d4c66 2026-10-15 docs(v2): line-by-line implementation spec (docs/v2/impl 00-15) and ADR-0018
 f704ae56 2026-10-15 docs(v2): ready for implementation - PRD rewritten to current design, TECH-SPEC r3 with implementation plan M0-M7, README as entry point, all ADRs accepted
-41593791 2026-10-15 docs(v2): r5 spikes measured and applied - Node 24.15.0 minimum, ctx_execute 600 s, ADR-0006 accepted after Opus/Sonnet re-probe
+41593791 2026-10-15 docs(v2): r5 spikes measured and applied - Node 22.18.0 minimum, ctx_execute 600 s, ADR-0006 accepted after Opus/Sonnet re-probe
 ae651a1b 2026-10-15 review: tickets/spikes-r5/ADR-0006-reprobe.md
 52c48c66 2026-10-15 review: tickets/spikes-r5/S-TIMEOUT.md
 7a9aa739 2026-10-15 review: tickets/spikes-r5/S-NODE.md

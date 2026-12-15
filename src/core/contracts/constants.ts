@@ -260,7 +260,7 @@ export const HOST_SESSIONS_DIR_NAME = "hosts";
 export const HOST_SESSION_FILE_EXT = ".json";
 
 // Runtime
-export const NODE_MIN = "24.15.0"; // S-NODE
+export const NODE_MIN = "22.18.0";
 export const DATA_ROOT = "~/.context-mode"; // PRD §4; the store module expands "~"
 export const DATA_DIR_ENV = "CONTEXT_MODE_DATA_DIR"; // #1318 D-DATA-DIR-ENV-1: set and not empty, it replaces DATA_ROOT for every read and write
 export const INTERNAL_ERROR_LINE = "Internal error. Fix: run ctx_doctor."; // impl/11 §5 step 7d, §7 table
@@ -810,7 +810,7 @@ export const OPS_SPLIT_FILES = Object.freeze([
 ] as const);
 // doctor-env.ts: D1 version, D2 Node and node:sqlite, D6 MCP (impl/07 §5).
 export const SQLITE_MODULE = "node:sqlite"; // D2: await import(SQLITE_MODULE)
-export const NODE_VERSION_PREFIX = "v"; // process.version "v24.15.0" -> compare "24.15.0" with NODE_MIN
+export const NODE_VERSION_PREFIX = "v"; // process.version "v22.18.0" -> compare "22.18.0" with NODE_MIN
 export const NODE_VERSION_SEP = "."; // major.minor.patch, compared as numbers
 export const LS_REMOTE_FIELD_SEP = "\t"; // git ls-remote line: "<sha>\t<ref>"
 export const GIT_SHA_HEX_LEN = 40; // a full commit sha (the first field of a D1 ls-remote tag line)
